@@ -414,7 +414,8 @@ export const SIDEBAR_SCRIPT = `
       if (el.type === 'checkbox') el.checked = !!v;
       else if (document.activeElement !== el) el.value = v === undefined || v === null ? '' : String(v);
     });
-    $$('[data-set-value]').forEach((b) => b.setAttribute('aria-checked', String(value(b.dataset.setValue) === b.dataset.value)));
+    // A number setting (the text size) is held as a number; the list's values are text.
+    $$('[data-set-value]').forEach((b) => b.setAttribute('aria-checked', String(String(value(b.dataset.setValue)) === b.dataset.value)));
     // Fonts this computer lacks stay out of the lists (the current one stays, so it can be seen).
     $$('[data-font]').forEach((b) => { b.hidden = !state.fonts.includes(b.dataset.font) && b.getAttribute('aria-checked') !== 'true'; });
     renderDropdowns();

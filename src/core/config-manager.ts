@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import type { NewChatOpens } from "../features/chats/services/new-chat";
+import { cleanTextSize, DEFAULT_TEXT_SIZE } from "../shared/text-size";
 import { isThemePreference, ThemePreference } from "../shared/theme-resolve";
 
 const ROOT_SECTION = "benefit";
@@ -67,6 +68,8 @@ export interface BenefitConfig {
     openInAgentButton: boolean;
     /** Where the viewer opens: a split beside the editor, or the group in use. */
     viewerOpens: ViewerOpens;
+    /** The viewer's messages, in percent of the normal size (one of TEXT_SIZES). */
+    textSize: number;
   };
   /** The agents built into Cursor and Antigravity: their alerts and their conversations. */
   agents: {
@@ -142,6 +145,7 @@ export function readConfig(): BenefitConfig {
       newChatOpens: readWith<NewChatOpens>("chats.newChatOpens", "editor") === "claudeCode" ? "claudeCode" : "editor",
       openInAgentButton: readWith("chats.openInAgentButton", true),
       viewerOpens: readWith<ViewerOpens>("chats.viewerOpens", "beside") === "active" ? "active" : "beside",
+      textSize: cleanTextSize(readWith<unknown>("chats.textSize", DEFAULT_TEXT_SIZE)),
     },
     agents: {
       cursor: readWith("agents.cursor", true),

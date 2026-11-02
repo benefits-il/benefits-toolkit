@@ -3,6 +3,7 @@ import { AgentId, AGENT_NAMES, agentMark, agentMarkCss } from "../../../../share
 import { BENEFITS_URL } from "../../../../shared/brand-bar";
 import { icon } from "../../../../shared/icons";
 import { isHebrewTextBlock } from "../../../../shared/text-blocks";
+import { cleanTextSize, TEXT_SIZES } from "../../../../shared/text-size";
 import type { ResolvedTheme } from "../../../../shared/theme-resolve";
 import { BrandFonts, escapeHtml, renderWebviewPage } from "../../../../shared/webview-theme";
 import { CONTEXT_WINDOW, ContentBlock, contextTokens, extractBlocks, formatModelName, readLastUsage } from "../../domain/blocks";
@@ -37,10 +38,12 @@ export function cleanViewerPrefs(raw: unknown): ViewerPrefs {
   };
 }
 
-/** Viewer buttons that can be switched off (benefit.chats.*). */
+/** What the viewer takes from settings (benefit.chats.*): buttons that can be switched off, and the text size. */
 export interface ViewerFlags {
   codeCopy: boolean;
   mdHe: boolean;
+  /** The messages, in percent of the normal size (one of TEXT_SIZES). */
+  textSize: number;
 }
 
 export interface ViewerInput {
@@ -474,6 +477,7 @@ export function buildViewerHtml(input: ViewerInput): string {
   const readOnly = agent !== "claude";
   const projectColor = input.projectColor && /^#[0-9a-f]{6}$/i.test(input.projectColor) ? input.projectColor : null;
   const color = projectColor ? ` style="--c:${projectColor}"` : "";
+  const textSize = cleanTextSize(flags.textSize);
 
   const body = `
 <div class="viewer" style="--proj:${projectColor ?? DEFAULT_BUBBLE}">
@@ -499,6 +503,11 @@ export function buildViewerHtml(input: ViewerInput): string {
         <button class="glyph" type="button" data-dir="ltr" aria-pressed="false" title="Left to right" aria-label="Left to right">${icon("letterB")}</button>
         <button class="glyph" type="button" data-dir="rtl" aria-pressed="false" title="Right to left" aria-label="Right to left">${icon("letterBet")}</button>
       </div>
+      <div class="seg text-size" role="group" aria-label="Text size">
+        <button class="glyph" type="button" id="text-smaller" title="Smaller text" aria-label="Smaller text">${icon("textSmaller")}</button>
+        <button class="pct" type="button" id="text-reset" title="Back to 100%" aria-label="Text size ${textSize}%, back to 100%">${textSize}%</button>
+        <button class="glyph" type="button" id="text-larger" title="Larger text" aria-label="Larger text">${icon("textLarger")}</button>
+      </div>
       <button class="btn" type="button" id="display" aria-haspopup="true" aria-expanded="false">${icon("adjustments")}<span>Display</span></button>
       <button class="btn" type="button" id="collapse">${icon("chevronsUp")}<span>Collapse all</span></button>
     </div>
@@ -506,7 +515,7 @@ export function buildViewerHtml(input: ViewerInput): string {
     <div class="hidden-matches" id="hidden-matches" hidden><span id="hidden-count"></span> in hidden parts. <button class="link" type="button" id="show-hidden">Show them</button></div>
   </header>
   <main class="messages" id="messages">
-    <div class="column" id="column" dir="${prefs.direction}">
+    <div class="column" id="column" dir="${prefs.direction}" style="zoom:${textSize / 100}">
 ${parts.turns.map((t) => t.html).join("\n") || EMPTY_CONVERSATION}
     </div>
   </main>
@@ -537,7 +546,7 @@ ${parts.turns.map((t) => t.html).join("\n") || EMPTY_CONVERSATION}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
   const script = `
-  const INITIAL = ${scriptJson({ prefs, title: meta.title })};
+  const INITIAL = ${scriptJson({ prefs, title: meta.title, textSize, textSizes: TEXT_SIZES })};
   document.body.classList.toggle('no-code-copy', ${!flags.codeCopy});
   document.body.classList.toggle('no-mdhe', ${!flags.mdHe});
 ${VIEWER_SCRIPT}`;

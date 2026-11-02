@@ -7,7 +7,7 @@ import { checkSetting, SETTINGS_PAGES, WRITABLE_SETTINGS } from "../../src/featu
 interface SettingSchema {
   type?: string;
   default?: unknown;
-  enum?: string[];
+  enum?: (string | number)[];
   minimum?: number;
   maximum?: number;
 }
@@ -56,6 +56,10 @@ test("what the page may write matches the declared settings", () => {
       assert.equal(schema.maximum, spec.max, key);
     }
     if (spec.kind === "enum") for (const v of spec.values) assert.ok(schema.enum?.includes(v), `${key} does not allow ${v}`);
+    if (spec.kind === "steps") {
+      assert.equal(schema.type, "number", key);
+      assert.deepEqual(schema.enum, [...spec.values], key);
+    }
   }
 });
 
@@ -66,6 +70,8 @@ test("checkSetting refuses keys and values the page may not send", () => {
   assert.equal(checkSetting("chats.scope", "everything"), undefined);
   assert.equal(checkSetting("rtl.mode", "off"), undefined, "off is the main switch, not a mode");
   assert.equal(checkSetting("popup.seconds", "soon"), undefined);
+  assert.equal(checkSetting("chats.textSize", 120), undefined, "only the steps");
+  assert.equal(checkSetting("chats.textSize", ""), undefined);
 });
 
 test("checkSetting tidies values it accepts", () => {
@@ -74,6 +80,8 @@ test("checkSetting tidies values it accepts", () => {
   assert.equal(checkSetting("popup.seconds", 600), 60);
   assert.equal(checkSetting("popup.seconds", "2"), 3);
   assert.equal(checkSetting("popup.seconds", 7.6), 8);
+  assert.equal(checkSetting("chats.textSize", "115"), 115, "a dropdown sends text");
+  assert.equal(checkSetting("chats.textSize", 150), 150);
   assert.equal(checkSetting("htmlOpen.browserPath", "  C:\\chrome.exe\n "), "C:\\chrome.exe");
   assert.equal(checkSetting("rtl.textFont", "x".repeat(400))?.toString().length, 200);
 });

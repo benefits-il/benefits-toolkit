@@ -73,9 +73,19 @@ const FILLED = {
   letterBet: glyphMarkup(LETTER_BET),
 } as const;
 
-export type IconName = keyof typeof OUTLINE | keyof typeof FILLED;
+// Text size: the Benefits B with a minus or a plus after it, in a wider box so
+// the B keeps the size it has in the direction switch.
+const SIZED = {
+  textSmaller: '<path d="M23 12h6"/>',
+  textLarger: '<path d="M23 12h6"/><path d="M26 9v6"/>',
+} as const;
+
+export type IconName = keyof typeof OUTLINE | keyof typeof FILLED | keyof typeof SIZED;
 
 export function icon(name: IconName): string {
+  if (name in SIZED) {
+    return `<svg class="ico wide" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true">${glyphMarkup(LETTER_B)}<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${SIZED[name as keyof typeof SIZED]}</g></svg>`;
+  }
   if (name in FILLED) {
     return `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${FILLED[name as keyof typeof FILLED]}</svg>`;
   }

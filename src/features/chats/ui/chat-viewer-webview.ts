@@ -2,10 +2,11 @@ import * as vscode from "vscode";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { readConfig } from "../../../core/config-manager";
+import { readConfig, updateConfigEffective } from "../../../core/config-manager";
 import { logger } from "../../../core/logger";
 import { currentTheme, onThemeChanged } from "../../../core/theme";
 import { atomicWriteText, ensureDir } from "../../../shared/fs-utils";
+import { TEXT_SIZES } from "../../../shared/text-size";
 import { brandFontUris, panelResourceRoots } from "../../../shared/webview-fonts";
 import { ConversationMeta } from "../domain/conversation";
 import { ConversationRepository } from "../services/conversation-repository";
@@ -42,6 +43,7 @@ interface ViewerMessage {
   content?: string;
   href?: string;
   prefs?: unknown;
+  size?: unknown;
 }
 
 interface OpenViewer {
@@ -69,7 +71,7 @@ async function stampOf(filePath: string): Promise<string> {
 
 function readViewerFlags(): ViewerFlags {
   const cfg = readConfig().chats;
-  return { codeCopy: cfg.codeCopyButtons, mdHe: cfg.mdHeButton };
+  return { codeCopy: cfg.codeCopyButtons, mdHe: cfg.mdHeButton, textSize: cfg.textSize };
 }
 
 function tabTitle(title: string): string {
@@ -288,6 +290,10 @@ export class ChatViewerService implements vscode.Disposable {
           this.broadcast({ type: "prefs", prefs }, entry);
           return;
         }
+        // B- or B+: the setting changes, and every viewer follows it (applyFlags).
+        case "textSize":
+          if ((TEXT_SIZES as readonly unknown[]).includes(msg.size)) await updateConfigEffective("chats.textSize", msg.size);
+          return;
         case "openLink":
           if (typeof msg.href === "string") await this.openLink(entry, msg.href);
           return;

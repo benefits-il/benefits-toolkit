@@ -42,7 +42,7 @@ export function createChatsFeature(ctx: vscode.ExtensionContext): Feature {
         ...registerChatCommands(controller),
         vscode.workspace.onDidChangeConfiguration((e) => {
           if (affects(e, "chats.showStatusBarRename")) statusBar.setVisible(readConfig().chats.showStatusBarRename);
-          if (affects(e, "chats.codeCopyButtons") || affects(e, "chats.mdHeButton")) controller.viewer.applyFlags();
+          if (affects(e, "chats.codeCopyButtons") || affects(e, "chats.mdHeButton") || affects(e, "chats.textSize")) controller.viewer.applyFlags();
           if (LIST_KEYS.some((k) => affects(e, k)) || affects(e, "agents")) controller.refresh();
           if (affects(e, "chats.openInAgentButton")) controller.viewer.syncOpenIn();
           // Project colors in the list follow the windows' colors.

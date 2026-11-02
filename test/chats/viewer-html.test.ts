@@ -62,7 +62,7 @@ test("the page: oldest exchange at the top, cards with icons in their headers, a
     msg("user", text("second question")),
     msg("assistant", text("second answer")),
   ];
-  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true }, projectColor: "#1f8a8a" });
+  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: "#1f8a8a" });
   const order = [...html.matchAll(/<article class="msg unit (\w+)( collapsed)?"|<details class="work"/g)].map((m) => (m[1] ? m[1] + (m[2] ? " closed" : " open") : "work"));
   assert.deepEqual(order, ["you closed", "work", "claude closed", "you closed", "claude open"]);
   assert.ok(html.indexOf("hello there") < html.indexOf("second question"), "the newest exchange comes last");
@@ -81,7 +81,7 @@ test("text attached to your message folds; your own words and a slash command st
     msg("user", text('<pasted_content id="1">a long handoff</pasted_content id="1">please read')),
     msg("user", [{ type: "text", text: "<system-reminder>be nice</system-reminder>" }, { type: "text", text: "<command-name>/clear</command-name><command-message>clear</command-message>" }]),
   ];
-  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true }, projectColor: null });
+  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: null });
   assert.ok(html.includes("Pasted text"));
   assert.ok(html.includes("Attached: system-reminder"));
   assert.ok(html.includes("<code>/clear</code>"));
@@ -90,14 +90,14 @@ test("text attached to your message folds; your own words and a slash command st
 });
 
 test("every element the viewer script looks up exists", () => {
-  const html = buildViewerHtml({ meta, records: [msg("user", text("x"))], theme: "light", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: false, mdHe: false }, projectColor: null });
+  const html = buildViewerHtml({ meta, records: [msg("user", text("x"))], theme: "light", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: false, mdHe: false, textSize: 100 }, projectColor: null });
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   for (const m of html.matchAll(/(?<!\$)\$\('([\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `the script uses #${m[1]}, which the markup lacks`);
   assert.ok(html.includes('data-theme="light"'));
 });
 
 test("a title cannot break out of the page script", () => {
-  const html = buildViewerHtml({ meta, records: [], theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true }, projectColor: null });
+  const html = buildViewerHtml({ meta, records: [], theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: null });
   assert.equal(html.split("<script>alert(1)").length, 1);
 });
 
@@ -113,7 +113,7 @@ test("viewer prefs from storage or a page are checked field by field", () => {
 
 test("another agent's conversation: its name and mark, no context bar, no rename, archive or delete", () => {
   const records = [msg("user", text("hi")), msg("assistant", text("Hi there"))];
-  const html = buildViewerHtml({ meta: { ...meta, source: "cursor" }, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true }, projectColor: null });
+  const html = buildViewerHtml({ meta: { ...meta, source: "cursor" }, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: null });
   assert.ok(html.includes('<i class="mark mark-cursor"'));
   assert.ok(html.includes('data-who="Cursor"'));
   assert.ok(html.includes("Hide Cursor's work"));
@@ -124,7 +124,7 @@ test("another agent's conversation: its name and mark, no context bar, no rename
 
 test("the header's Open in button: the agent's mark and name, hidden when this window cannot open it", () => {
   const records = [msg("user", text("hi")), msg("assistant", text("hello"))];
-  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true }, projectColor: null, openIn: "claude" });
+  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: null, openIn: "claude" });
   assert.ok(html.includes('id="open-in" title="Open in Claude Code">'), "shown, with its name");
   assert.ok(html.includes('<i class="mark mark-claude" aria-hidden="true"></i><span>Open in Claude Code</span>'));
   assert.ok(openInButton("cursor").includes("mark-cursor") && openInButton("cursor").includes("Open in Cursor"));
@@ -141,4 +141,14 @@ test("new messages: the earlier exchanges keep their fingerprint, so the open pa
   assert.ok(after[2].html.startsWith(`<section class="turn" data-h="${after[2].h}">`));
   assert.deepEqual(viewerParts({ meta, records: first }).turns, before, "the same file renders the same");
   assert.ok(/<article class="msg unit you collapsed" data-key="u\d+"/.test(after[0].html), "each card carries its message's id");
+});
+
+test("text size: B-, the percent and B+ in the tools row; only the messages take the size", () => {
+  const records = [msg("user", text("hi")), msg("assistant", text("hello"))];
+  const html = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 130 }, projectColor: null });
+  assert.ok(html.includes('id="text-smaller"') && html.includes('id="text-larger"'));
+  assert.ok(html.includes('id="text-reset" title="Back to 100%" aria-label="Text size 130%, back to 100%">130%</button>'));
+  assert.ok(html.includes('<div class="column" id="column" dir="ltr" style="zoom:1.3">'), "the column grows, not the header");
+  const odd = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 123 }, projectColor: null });
+  assert.ok(odd.includes('style="zoom:1"'), "a size off the steps reads as 100%");
 });

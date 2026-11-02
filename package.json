@@ -2,7 +2,7 @@
   "name": "benefits-toolkit",
   "displayName": "Benefit's Toolkit",
   "description": "Quality-of-life tools for Claude Code, and for Cursor's and Antigravity's own agents: RTL chat, sounds and popups, a conversation manager and viewer, window colors and HTML in your browser. Part of Benefits, the course that teaches you to work right with AI (benefits-il.dev).",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "publisher": "benakiva",
   "author": {
     "name": "Ben Akiva"
@@ -153,8 +153,8 @@
         "command": "benefit.html.openInBrowser",
         "title": "Benefits: Open in Browser",
         "icon": {
-          "light": "media/benefits-mark-light.svg",
-          "dark": "media/benefits-mark-dark.svg"
+          "light": "media/open-in-browser-light.svg",
+          "dark": "media/open-in-browser-dark.svg"
         }
       },
       {
@@ -584,6 +584,18 @@
             "In the editor group in use, as a tab over what is open there."
           ],
           "description": "Where a conversation opens in the viewer."
+        },
+        "benefit.chats.textSize": {
+          "type": "number",
+          "enum": [
+            90,
+            100,
+            115,
+            130,
+            150
+          ],
+          "default": 100,
+          "description": "Text size of the messages in the conversation viewer, in percent. The B- and B+ buttons in the viewer change it too."
         },
         "benefit.windowColor.enabled": {
           "type": "boolean",

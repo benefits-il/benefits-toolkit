@@ -1,4 +1,5 @@
 import type { IconName } from "../../shared/icons";
+import { TEXT_SIZES } from "../../shared/text-size";
 import { THEME_PREFERENCES } from "../../shared/theme-resolve";
 
 export type PageId = "appearance" | "windowColor" | "sounds" | "popup" | "chats" | "agents" | "rtl" | "htmlOpen" | "diagnostics";
@@ -31,7 +32,8 @@ export type SettingSpec =
   | { kind: "boolean" }
   | { kind: "enum"; values: readonly string[] }
   | { kind: "string"; max: number }
-  | { kind: "number"; min: number; max: number };
+  | { kind: "number"; min: number; max: number }
+  | { kind: "steps"; values: readonly number[] };
 
 const BOOL: SettingSpec = { kind: "boolean" };
 const PATH: SettingSpec = { kind: "string", max: 500 };
@@ -70,6 +72,7 @@ export const WRITABLE_SETTINGS: Readonly<Record<string, SettingSpec>> = {
   "chats.newChatOpens": { kind: "enum", values: ["editor", "claudeCode"] },
   "chats.openInAgentButton": BOOL,
   "chats.viewerOpens": { kind: "enum", values: ["beside", "active"] },
+  "chats.textSize": { kind: "steps", values: TEXT_SIZES },
   "agents.cursor": BOOL,
   "agents.antigravity": BOOL,
   "agents.cursorOwnAlertsOff": BOOL,
@@ -97,6 +100,11 @@ export function checkSetting(key: string, value: unknown): boolean | string | nu
     case "number": {
       const n = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
       return Number.isFinite(n) ? Math.min(spec.max, Math.max(spec.min, Math.round(n))) : undefined;
+    }
+    case "steps": {
+      // A dropdown sends its choice as text.
+      const n = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
+      return spec.values.includes(n) ? n : undefined;
     }
   }
 }

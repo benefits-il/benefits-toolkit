@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 · Text size in the viewer, and a globe for Open in browser
+
+**Text size in the viewer.** Next to B | ב in the viewer's header, B- and B+ make the messages smaller or larger: 90%, 100%, 115%, 130% or 150%. The percent between them shows the size; a click on it goes back to 100%. Only the messages change size, with their code, names and times; the header and its buttons stay as they are. The message at the top of the view stays in place, and at the bottom the page stays at the bottom. One size for every viewer, kept between sessions. It is also **Text size** under Viewer on the Conversations page (`benefit.chats.textSize`), the same value the buttons change.
+
+**A globe for Open in browser.** The button that opens an HTML file in your browser, in the editor's title bar and the Explorer's right-click menu, was the Benefits B, which did not say what it does. It is now a globe with an arrow leaving it. The button that opens a Markdown file in md-he keeps the B.
+
 ## 0.12.1 · The Mac popup takes clicks again on macOS 26
 
 **Fixed**

@@ -1,6 +1,7 @@
 import { AGENT_NAMES, AgentId, agentMark, agentMarkCss } from "../../shared/agents";
 import { BENEFITS_LOGO_SVG, BENEFITS_SLOGAN_HTML, BENEFITS_TAGLINE_HTML, BENEFITS_URL } from "../../shared/brand-bar";
 import { icon, iconMap } from "../../shared/icons";
+import { DEFAULT_TEXT_SIZE, TEXT_SIZES } from "../../shared/text-size";
 import { OPEN_IN_AGENT_NAMES } from "../chats/services/open-in-agent";
 import type { ResolvedTheme } from "../../shared/theme-resolve";
 import { BrandFonts, escapeHtml, renderWebviewPage } from "../../shared/webview-theme";
@@ -204,6 +205,7 @@ const PAGE_CONTENT: Record<PageId, (agent: AgentId) => string> = {
     switchRow("chats.showStatusBarRename", "Rename in the status bar", "Renames this project's latest conversation.") +
     `<p class="section-label">Viewer</p>` +
     selectRow("chats.viewerOpens", "Opens in", [["beside", "A split beside"], ["active", "The group in use"]]) +
+    selectRow("chats.textSize", "Text size", TEXT_SIZES.map((s): [string, string] => [String(s), s === DEFAULT_TEXT_SIZE ? `${s}% (default)` : `${s}%`])) +
     switchRow("chats.codeCopyButtons", "Copy button on code blocks") +
     switchRow("chats.mdHeButton", "md-he button on messages"),
 
@@ -233,8 +235,8 @@ const PAGE_CONTENT: Record<PageId, (agent: AgentId) => string> = {
     hint("Reopen the Claude Code chat to apply a change."),
 
   htmlOpen: () =>
-    hint("Adds a Benefits button to HTML files, in the editor's title bar and the Explorer's right-click menu, that opens them in a browser.") +
-    switchRow("htmlOpen.mdHe", "md-he button on Markdown files", "The same button on .md files opens them in md-he.") +
+    hint("Adds a globe button to HTML files, in the editor's title bar and the Explorer's right-click menu, that opens them in a browser.") +
+    switchRow("htmlOpen.mdHe", "md-he button on Markdown files", "A Benefits button on .md files opens them in md-he.") +
     textRow("htmlOpen.browserPath", "Browser executable", "System default browser") +
     hint("Used for both buttons and for md-he in the conversation viewer."),
 

@@ -203,6 +203,12 @@ export const VIEWER_CSS = `
   .vfoot a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); }
   .vfoot a .ico { width: 12px; height: 12px; }
   .to-latest { position: fixed; inset-inline-end: 22px; bottom: 46px; box-shadow: var(--pop-shadow); }
+  /* Text size: B-, the percent (a click goes back to 100%), B+. */
+  .seg.text-size { align-items: center; }
+  .seg.text-size .pct { min-width: 44px; padding: 3px 4px; color: var(--muted); }
+  .seg.text-size .ico.wide { width: 20px; height: 15px; }
+  .seg.text-size button:hover:not(:disabled) { background: var(--hover); }
+  .seg.text-size button:disabled { opacity: 0.4; cursor: default; }
 
   @media (max-width: 620px) {
     .vhead { padding: 16px 16px 12px; }
@@ -516,6 +522,44 @@ export const VIEWER_SCRIPT = `
     pin();
   }
 
+  // ---- Text size: only the messages grow or shrink; the header stays. One
+  // setting for every viewer (benefit.chats.textSize): the page shows the new
+  // size at once and the extension writes it.
+  const TEXT_SIZES = INITIAL.textSizes;
+  let textSize = INITIAL.textSize;
+  function syncTextSize() {
+    $('text-reset').textContent = textSize + '%';
+    $('text-reset').setAttribute('aria-label', 'Text size ' + textSize + '%, back to 100%');
+    $('text-smaller').disabled = textSize <= TEXT_SIZES[0];
+    $('text-larger').disabled = textSize >= TEXT_SIZES[TEXT_SIZES.length - 1];
+  }
+  function applyTextSize(size) {
+    // The message at the top of the view stays there; at the bottom, the page stays at the bottom.
+    const atEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 120;
+    const top = list.getBoundingClientRect().top;
+    const anchor = $$('.msg').find((m) => m.getBoundingClientRect().bottom > top + 1);
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+    textSize = size;
+    $('column').style.zoom = String(size / 100);
+    if (atEnd) list.scrollTop = list.scrollHeight;
+    else if (anchor) list.scrollTop += anchor.getBoundingClientRect().top - before;
+    syncTextSize();
+    syncLatest();
+  }
+  function setTextSize(size) {
+    if (size === textSize) return;
+    applyTextSize(size);
+    post({ type: 'textSize', size });
+  }
+  function stepTextSize(delta) {
+    const at = TEXT_SIZES.indexOf(textSize);
+    const from = at < 0 ? TEXT_SIZES.indexOf(100) : at;
+    setTextSize(TEXT_SIZES[Math.max(0, Math.min(TEXT_SIZES.length - 1, from + delta))]);
+  }
+  $('text-smaller').onclick = () => stepTextSize(-1);
+  $('text-larger').onclick = () => stepTextSize(1);
+  $('text-reset').onclick = () => setTextSize(100);
+
   // ---- Open in the agent's own chat (Claude Code, or Cursor inside Cursor).
   document.addEventListener('click', (e) => {
     if (e.target.closest('#open-in')) post({ type: 'action', action: 'openInAgent' });
@@ -572,12 +616,14 @@ export const VIEWER_SCRIPT = `
     if (m.type === 'flags') {
       document.body.classList.toggle('no-code-copy', !m.codeCopy);
       document.body.classList.toggle('no-mdhe', !m.mdHe);
+      if (typeof m.textSize === 'number' && m.textSize !== textSize) applyTextSize(m.textSize);
     }
     if (m.type === 'toast') toast(m.text);
   });
 
   applyPrefs();
   syncCollapseAll();
+  syncTextSize();
   openAtLatest();
   syncLatest();
 `;
