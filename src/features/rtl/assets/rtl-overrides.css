@@ -4,6 +4,12 @@
  * In "always" mode the scope is applied unconditionally via the JS shim.
  */
 
+/* The shim reads this to know the stylesheet is on the page. Claude Code's new
+   look loads newLook.css instead of index.css, so none of these rules arrive. */
+:root {
+  --benefit-rtl-css: 1;
+}
+
 /* ==========================================
    RTL content (text bubbles + markdown)
    ========================================== */

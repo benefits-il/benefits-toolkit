@@ -341,7 +341,7 @@ function article({ who, agent, message, body, blocks, open }: Speech): string {
         </button>
         <span class="actions">
           <button class="mini" type="button" data-act="copy">${icon("copy")}<span>Copy</span></button>
-          <button class="mini mdhe" type="button" data-act="mdhe" title="Open in md-he">${icon("externalLink")}<span>md-he</span></button>
+          <button class="mini mdhe" type="button" data-act="mdhe" title="Open in Marko">${icon("externalLink")}<span>Marko</span></button>
         </span>
         <span class="chev" aria-hidden="true">${icon("chevronDown")}</span>
       </div>

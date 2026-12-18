@@ -40,7 +40,7 @@ export function registerHtmlOpenCommands(ctx: vscode.ExtensionContext): vscode.D
   );
 
   disposables.push(
-    // A Markdown file in md-he: the editor's text when it is open (unsaved
+    // A Markdown file in Marko: the editor's text when it is open (unsaved
     // changes included), else the file on disk.
     vscode.commands.registerCommand("benefit.mdHe.openFile", async (uri?: vscode.Uri) => {
       try {
@@ -57,11 +57,11 @@ export function registerHtmlOpenCommands(ctx: vscode.ExtensionContext): vscode.D
         }
         const result = await openInMdHe(text);
         if (result === "clipboard") {
-          vscode.window.showInformationMessage("Benefit: the file is too long for a link. It is on the clipboard: press Paste in md-he.");
+          vscode.window.showInformationMessage("Benefit: the file is too long for a link. It is on the clipboard: press Paste in Marko.");
         }
       } catch (err) {
         logger.error("htmlOpen", "openInMdHe failed", err);
-        vscode.window.showErrorMessage(`Benefit: opening in md-he failed. ${(err as Error).message}`);
+        vscode.window.showErrorMessage(`Benefit: opening in Marko failed. ${(err as Error).message}`);
       }
     }),
   );

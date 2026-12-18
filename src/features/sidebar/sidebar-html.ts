@@ -207,7 +207,7 @@ const PAGE_CONTENT: Record<PageId, (agent: AgentId) => string> = {
     selectRow("chats.viewerOpens", "Opens in", [["beside", "A split beside"], ["active", "The group in use"]]) +
     selectRow("chats.textSize", "Text size", TEXT_SIZES.map((s): [string, string] => [String(s), s === DEFAULT_TEXT_SIZE ? `${s}% (default)` : `${s}%`])) +
     switchRow("chats.codeCopyButtons", "Copy button on code blocks") +
-    switchRow("chats.mdHeButton", "md-he button on messages"),
+    switchRow("chats.mdHeButton", "Marko button on messages"),
 
   agents: (agent) =>
     hint("The agents built into Cursor and Antigravity, next to Claude Code in those editors. Each one on here gets a sound and a popup when it finishes, and its conversations in the list.") +
@@ -228,6 +228,7 @@ const PAGE_CONTENT: Record<PageId, (agent: AgentId) => string> = {
 
   rtl: () =>
     hint("Applies to the Claude Code chat panel. The viewer has its own direction switch.") +
+    hint("In Claude Code's new look, Claude Code sets the direction of each paragraph itself, and the switch does not show.") +
     selectRow("rtl.mode", "Direction mode", [["active", "Manual toggle"], ["always", "Always RTL"], ["auto", "Detect each message"]]) +
     selectRow("rtl.textFont", "Chat text font", [["", "Claude Code default"], ...TEXT_FONTS.map((f): [string, string] => [f.name, f.name])], true) +
     selectRow("rtl.codeFont", "Code font", [["", "Editor default"], ...CODE_FONTS.map((f): [string, string] => [f.name, f.name])], true) +
@@ -236,9 +237,9 @@ const PAGE_CONTENT: Record<PageId, (agent: AgentId) => string> = {
 
   htmlOpen: () =>
     hint("Adds a globe button to HTML files, in the editor's title bar and the Explorer's right-click menu, that opens them in a browser.") +
-    switchRow("htmlOpen.mdHe", "md-he button on Markdown files", "A Benefits button on .md files opens them in md-he.") +
+    switchRow("htmlOpen.mdHe", "Marko button on Markdown files", "A Marko button on .md files opens them in Marko.") +
     textRow("htmlOpen.browserPath", "Browser executable", "System default browser") +
-    hint("Used for both buttons and for md-he in the conversation viewer."),
+    hint("Used for both buttons and for Marko in the conversation viewer."),
 
   diagnostics: () => `
     <div class="status" id="hooks-status"><i></i><span id="hooks-text"></span></div>

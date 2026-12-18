@@ -1,9 +1,14 @@
 import { deflateRawSync } from "node:zlib";
 
-export const MD_HE_URL = "https://benefits-il.dev/md-he/";
+/**
+ * Marko, the Markdown reader (formerly md-he at benefits-il.dev/md-he/, which
+ * now redirects here). The code keeps its md-he names: settings and the command
+ * id stay as they were so nobody's settings or key bindings break.
+ */
+export const MD_HE_URL = "https://marko.benefits-il.dev/";
 
 /**
- * md-he reads the hash on load: #md=<base64url(deflate-raw(utf8 markdown))>.
+ * Marko reads the hash on load: #md=<base64url(deflate-raw(utf8 markdown))>.
  * The hash never reaches the server, and deflate-raw is what the browser's
  * native DecompressionStream("deflate-raw") inflates, so neither side needs a
  * compression library.
@@ -34,7 +39,7 @@ export function buildRedirectPage(url: string): string {
   // "</script>" inside the URL from closing the script element early.
   const literal = JSON.stringify(url).replace(/</g, "\\u003c");
   return `<!doctype html>
-<html><head><meta charset="utf-8"><title>Opening md-he</title></head>
+<html><head><meta charset="utf-8"><title>Opening Marko</title></head>
 <body><script>location.replace(${literal});</script></body></html>
 `;
 }

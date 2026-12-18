@@ -59,7 +59,7 @@ export interface BenefitConfig {
     showStatusBarRename: boolean;
     /** Copy button on every code block in the conversation viewer. */
     codeCopyButtons: boolean;
-    /** Per-message "Open in md-he" button in the conversation viewer. */
+    /** Per-message "Open in Marko" button in the conversation viewer. */
     mdHeButton: boolean;
     /** The New chat button at the top of the sidebar, and what it opens. */
     newChatButton: boolean;
@@ -88,7 +88,7 @@ export interface BenefitConfig {
     enabled: boolean;
     /** Full path to a browser executable; empty = system default browser. */
     browserPath: string;
-    /** The Benefits button that opens a Markdown file in md-he. */
+    /** The Benefits button that opens a Markdown file in Marko. */
     mdHe: boolean;
   };
 }

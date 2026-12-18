@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 · md-he is now Marko, and no blank switch in Claude Code's new look
+
+**Marko.** The Markdown reader the toolkit opens is now called Marko and lives at marko.benefits-il.dev. The button on every message in the viewer reads Marko, and the button on Markdown files, in the editor's title bar and the Explorer's right-click menu, shows Marko's logo instead of the Benefits B. Settings keep their names (`benefit.chats.mdHeButton`, `benefit.htmlOpen.mdHe`), so nothing you turned off comes back. Links from older versions still work: the old address forwards to Marko.
+
+**Claude Code's new look.** With `claudeCode.newLook` on, Claude Code loads its own stylesheet and the toolkit's never reaches the chat, so the B | ב switch showed as a blank square that did nothing. The new look sets the direction of each paragraph by itself, so the switch now stays out of it. In the regular look everything works as before.
+
 ## 0.13.0 · Text size in the viewer, and a globe for Open in browser
 
 **Text size in the viewer.** Next to B | ב in the viewer's header, B- and B+ make the messages smaller or larger: 90%, 100%, 115%, 130% or 150%. The percent between them shows the size; a click on it goes back to 100%. Only the messages change size, with their code, names and times; the header and its buttons stay as they are. The message at the top of the view stays in place, and at the bottom the page stays at the bottom. One size for every viewer, kept between sessions. It is also **Text size** under Viewer on the Conversations page (`benefit.chats.textSize`), the same value the buttons change.

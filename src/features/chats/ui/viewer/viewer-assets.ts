@@ -429,7 +429,7 @@ export const VIEWER_SCRIPT = `
     if (e.key === 'Escape' && openMenu) closeMenu(true);
   });
 
-  // ---- Copy, md-he and code copy.
+  // ---- Copy, Marko and code copy.
   // The blocks of a message, a note or a step. Text the editor attached to
   // your message stays out; text you pasted is yours and counts.
   function blockTexts(unit, onlyText) {

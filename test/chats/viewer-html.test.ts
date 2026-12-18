@@ -152,3 +152,9 @@ test("text size: B-, the percent and B+ in the tools row; only the messages take
   const odd = buildViewerHtml({ meta, records, theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 123 }, projectColor: null });
   assert.ok(odd.includes('style="zoom:1"'), "a size off the steps reads as 100%");
 });
+
+test("each message offers Open in Marko", () => {
+  const html = buildViewerHtml({ meta, records: [msg("user", text("x"))], theme: "dark", fonts: null, prefs: DEFAULT_VIEWER_PREFS, flags: { codeCopy: true, mdHe: true, textSize: 100 }, projectColor: null });
+  assert.ok(html.includes('title="Open in Marko"'));
+  assert.ok(!html.includes("md-he"), "the old name is gone from the page");
+});

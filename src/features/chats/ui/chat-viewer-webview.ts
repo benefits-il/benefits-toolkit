@@ -383,11 +383,11 @@ export class ChatViewerService implements vscode.Disposable {
   private async openMdHe(entry: OpenViewer, content: string): Promise<void> {
     try {
       const result = await openInMdHe(content);
-      const text = result === "clipboard" ? "Copied. Press Paste in md-he." : "Opening in md-he";
+      const text = result === "clipboard" ? "Copied. Press Paste in Marko." : "Opening in Marko";
       void entry.panel.webview.postMessage({ type: "toast", text });
     } catch (err) {
       logger.error("chats", "openInMdHe failed", err);
-      vscode.window.showErrorMessage(`Benefit: opening in md-he failed. ${(err as Error).message}`);
+      vscode.window.showErrorMessage(`Benefit: opening in Marko failed. ${(err as Error).message}`);
     }
   }
 }

@@ -160,9 +160,25 @@
   // match the FIRST chat header via [class*="header_"] and appendChild. No brittle
   // module-hash selector, no floating corner button — the only fallback is a slim
   // row above the input, and only when there is genuinely no header but messages exist.
+  // Claude Code's new look (body[data-look]) sets each paragraph's direction by
+  // itself and loads its own stylesheet, so ours never reaches the page there.
+  // Without it the switch would be a blank square that does nothing: no switch.
+  var cssSeen = false;
+  function overridesLoaded() {
+    if (cssSeen) return true;
+    if (document.body && document.body.hasAttribute("data-look")) return false;
+    var mark = getComputedStyle(document.documentElement).getPropertyValue("--benefit-rtl-css");
+    cssSeen = String(mark).trim() === "1";
+    return cssSeen;
+  }
+
   function tryInsertButton() {
-    var header = document.querySelector('[class*="header_"]');
     var existing = document.getElementById(BTN_ID);
+    if (!overridesLoaded()) {
+      if (existing) (document.getElementById(WRAP_ID) || existing).remove();
+      return;
+    }
+    var header = document.querySelector('[class*="header_"]');
 
     // Already placed in the header — nothing to do
     if (existing && header && header.contains(existing)) return;

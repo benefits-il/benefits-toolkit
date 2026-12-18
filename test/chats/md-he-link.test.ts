@@ -32,7 +32,8 @@ test("encodeMarkdownPayload uses only the base64url alphabet", () => {
   assert.match(encodeMarkdownPayload(SAMPLE), /^[A-Za-z0-9_-]+$/);
 });
 
-test("buildMdHeUrl points at md-he with the payload in the #md= hash", () => {
+test("buildMdHeUrl points at Marko with the payload in the #md= hash", () => {
+  assert.equal(MD_HE_URL, "https://marko.benefits-il.dev/");
   const url = buildMdHeUrl(SAMPLE);
   assert.ok(url.startsWith(`${MD_HE_URL}#md=`));
   assert.equal(decode(url.slice(`${MD_HE_URL}#md=`.length)), SAMPLE);

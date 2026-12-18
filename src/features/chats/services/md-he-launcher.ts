@@ -12,11 +12,11 @@ const REDIRECT_DIR = path.join(os.tmpdir(), "benefits-toolkit");
 const REDIRECT_PREFIX = "md-he-";
 const REDIRECT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
-/** "opened": md-he got the message in its URL. "clipboard": too long, pasted by hand. */
+/** "opened": Marko got the message in its URL. "clipboard": too long, pasted by hand. */
 export type MdHeOpenResult = "opened" | "clipboard";
 
 /**
- * Open a message in md-he (benefits-il.dev/md-he) in the user's browser,
+ * Open a message in Marko (marko.benefits-il.dev) in the user's browser,
  * through a small local redirect page (see buildRedirectPage). Honors
  * benefit.htmlOpen.browserPath like the HTML Open feature does.
  */

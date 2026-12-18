@@ -24,7 +24,7 @@ export const SETTINGS_PAGES: readonly SettingsPage[] = [
   { id: "chats", title: "Conversations", summary: "Chat list and viewer", icon: "messages", switchKey: "chats.enabled", switchLabel: "Enable conversations" },
   { id: "agents", title: "Cursor and Antigravity", summary: "Their own agents: alerts and chats", icon: "robot" },
   { id: "rtl", title: "RTL in Claude Code", summary: "Right-to-left in the Claude chat", icon: "letterBet", switchKey: "rtl.enabled", switchLabel: "Enable RTL" },
-  { id: "htmlOpen", title: "Open in browser", summary: "HTML files, and Markdown in md-he", icon: "browser", switchKey: "htmlOpen.enabled", switchLabel: "Enable Open in browser" },
+  { id: "htmlOpen", title: "Open in browser", summary: "HTML files, and Markdown in Marko", icon: "browser", switchKey: "htmlOpen.enabled", switchLabel: "Enable Open in browser" },
   { id: "diagnostics", title: "Troubleshooting", summary: "Hooks and connection", icon: "plug" },
 ];
 
